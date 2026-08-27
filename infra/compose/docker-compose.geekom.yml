@@ -1,0 +1,42 @@
+# GEEKOM'a ozel katman. Kullanim:
+#   docker compose --env-file .env \
+#     -f infra/compose/docker-compose.yml \
+#     -f infra/compose/docker-compose.geekom.yml up -d
+#
+# NOT: ports listeleri compose tarafindan BIRLESTIRILIR; taban dosyadaki
+# 0.0.0.0 baglamalarini ezmek icin !override sart.
+services:
+  postgres:
+    restart: unless-stopped
+
+  supervisor:
+    restart: unless-stopped
+
+  api:
+    restart: unless-stopped
+    build:
+      args:
+        VITE_DEFAULT_UI_LOCALE: tr
+    ports: !override
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - /opt/haydar/asc-mcp:/opt/haydar/asc-mcp:ro
+      - /opt/haydar/keys:/opt/haydar/keys:ro
+
+  worker:
+    restart: unless-stopped
+    build:
+      args:
+        VITE_DEFAULT_UI_LOCALE: tr
+    volumes:
+      - /opt/haydar/asc-mcp:/opt/haydar/asc-mcp:ro
+      - /opt/haydar/keys:/opt/haydar/keys:ro
+
+  web:
+    restart: unless-stopped
+    build:
+      args:
+        VITE_DEFAULT_UI_LOCALE: tr
+    ports: !override
+      - "127.0.0.1:5173:5173"
+      - "100.80.248.5:5173:5173"
