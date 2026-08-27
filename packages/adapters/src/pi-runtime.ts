@@ -245,9 +245,30 @@ export class PiAgentRuntime implements AgentRuntime {
             streamed = budgetMessage;
           }
         } else if (!streamed) {
-          const fallback = assistantText(agent.state.messages.at(-1)) || "I finished the work.";
-          queue.push({ type: "text", text: fallback });
-          streamed = fallback;
+          let fallback = assistantText(agent.state.messages.at(-1));
+          if (
+            !fallback &&
+            !signal.aborted &&
+            process.env.RAKAZO_EMPTY_TURN_NUDGE === "1" &&
+            host.toolCallBudget.count > 0
+          ) {
+            // Some OpenAI-compatible models (e.g. Qwen) end a tool turn with an
+            // empty assistant message; nudge once for the user-facing summary.
+            try {
+              await agent.prompt(
+                "Continue: report the tool results to the user in their language. Do not call more tools.",
+              );
+              await agent.waitForIdle();
+              fallback = streamed || assistantText(agent.state.messages.at(-1));
+            } catch {
+              // Fall through to the static fallback below.
+            }
+          }
+          if (!streamed) {
+            fallback = fallback || "I finished the work.";
+            queue.push({ type: "text", text: fallback });
+            streamed = fallback;
+          }
         }
         queue.push({ type: "done", text: streamed });
       } catch (error) {
