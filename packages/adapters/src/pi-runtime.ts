@@ -255,12 +255,17 @@ export class PiAgentRuntime implements AgentRuntime {
             // Some OpenAI-compatible models (e.g. Qwen) end a tool turn with an
             // empty assistant message; nudge once for the user-facing summary.
             try {
+              console.error("[nudge] empty tool turn, prompting for summary");
               await agent.prompt(
                 "Continue: report the tool results to the user in their language. Do not call more tools.",
               );
               await agent.waitForIdle();
               fallback = streamed || assistantText(agent.state.messages.at(-1));
-            } catch {
+              console.error(
+                `[nudge] result: streamed=${streamed.length}b fallback=${(fallback ?? "").length}b error=${agent.state.errorMessage ?? "-"}`,
+              );
+            } catch (nudgeError) {
+              console.error("[nudge] failed:", nudgeError);
               // Fall through to the static fallback below.
             }
           }

@@ -28,8 +28,8 @@ export { OPENAI_COMPATIBLE_PROVIDER_ID };
 /** Placeholder catalog model id; users enter the real id when connecting. */
 export const OPENAI_COMPATIBLE_CATALOG_MODEL_ID = "custom";
 
-const DEFAULT_CONTEXT_WINDOW = 32_768;
-const DEFAULT_MAX_TOKENS = 4_096;
+const DEFAULT_CONTEXT_WINDOW = 131_072;
+const DEFAULT_MAX_TOKENS = 16_384;
 const MAX_MODELS_RESPONSE_BYTES = 64 * 1024;
 const MAX_MODEL_IDS = 500;
 const MAX_MODEL_ID_LENGTH = 256;
