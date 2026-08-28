@@ -19,6 +19,7 @@ import { compactHistory } from "./history-compaction.js";
 import type { MemoryProviderResolver } from "./memory-provider-factory.js";
 import { deliverMessagingOutbound, mirrorMessagingOutbound } from "./messaging-delivery.js";
 import type { EncryptedSecretStore } from "./secrets.js";
+import { timeoutRunTakeover } from "./takeover-timeout.js";
 import { expireTaughtSkillTeaching } from "./teaching-session.js";
 
 export function createBackgroundJobHandlers(deps: {
@@ -75,6 +76,9 @@ export function createBackgroundJobHandlers(deps: {
     },
     "computer.update": async ({ updateId }) => {
       await performComputerUpdate(deps, updateId);
+    },
+    "run.takeover-timeout": async (payload) => {
+      await timeoutRunTakeover(deps, payload.runId);
     },
     "computer.sleep": async (payload) => {
       await sleepComputerIfIdle(deps, payload.computerId);

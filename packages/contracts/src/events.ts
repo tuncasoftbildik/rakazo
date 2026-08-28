@@ -26,6 +26,7 @@ export const ProductEventType = z.enum([
   "computer.takeover.requested",
   "computer.takeover.granted",
   "computer.takeover.released",
+  "computer.takeover.timeout",
   "memory.revised",
   "routine.created",
   "routine.updated",
