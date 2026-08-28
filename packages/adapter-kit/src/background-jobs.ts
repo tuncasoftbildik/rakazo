@@ -8,6 +8,7 @@ import type {
 
 const payloadSchemas = {
   "run.continue": z.object({ runId: z.string().min(1) }),
+  "run.takeover-timeout": z.object({ runId: z.string().min(1) }),
   "routine.wakeup": z.object({
     routineId: z.string().min(1),
     scheduledFor: z.string().datetime({ offset: true }),
@@ -40,6 +41,19 @@ export async function dispatchBackgroundJob(
 
 export function runJobKey(runId: string): string {
   return `run:${runId}`;
+}
+
+export function runTakeoverTimeoutJobKey(runId: string): string {
+  return `run.takeover-timeout:${runId}`;
+}
+
+export function runTakeoverTimeoutJob(runId: string, availableAt: Date): BackgroundJob {
+  return {
+    name: "run.takeover-timeout",
+    payload: { runId },
+    availableAt,
+    replaceKey: runTakeoverTimeoutJobKey(runId),
+  };
 }
 
 export function routineJobKey(routineId: string): string {

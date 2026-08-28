@@ -9,6 +9,7 @@ const describePostgres =
 function handlers(overrides: Partial<BackgroundJobHandlers> = {}): BackgroundJobHandlers {
   return {
     "run.continue": vi.fn(async () => undefined),
+    "run.takeover-timeout": vi.fn(async () => undefined),
     "routine.wakeup": vi.fn(async () => undefined),
     "computer.sleep": vi.fn(async () => undefined),
     "computer.control-expire": vi.fn(async () => undefined),

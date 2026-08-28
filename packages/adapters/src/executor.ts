@@ -174,6 +174,7 @@ import {
   skillUpdateFromTool,
 } from "./skill-tools.js";
 import { type TakeoverResumeCheckpoint, takeoverResumeFromRelease } from "./takeover-resume.js";
+import { scheduleTakeoverTimeout } from "./takeover-timeout.js";
 import { getActiveTeachingSession, parsePlaybook } from "./teaching-session.js";
 import {
   attachWorkspaceFileToThread,
@@ -1999,6 +2000,9 @@ export function createRunExecutor(deps: ExecutorDeps) {
                 reason: safeReason,
               });
               if (!paused) return;
+              // Nothing else wakes a parked run except a control release, so bound
+              // the wait here: an unanswered handoff must not strand the run.
+              await scheduleTakeoverTimeout(deps.jobs, runId);
               retainComputerLease = true;
               await notifyRun(deps, run, {
                 kind: "takeover",
