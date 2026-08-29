@@ -726,6 +726,9 @@ export const UsageRecordSchema = z.object({
   model: z.string(),
   inputTokens: z.number().int(),
   outputTokens: z.number().int(),
+  cacheReadTokens: z.number().int(),
+  cacheWriteTokens: z.number().int(),
+  costUsd: z.number(),
   createdAt: z.string(),
 });
 

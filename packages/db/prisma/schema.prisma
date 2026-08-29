@@ -979,6 +979,9 @@ model UsageRecord {
   model        String
   inputTokens  Int
   outputTokens Int
+  cacheReadTokens  Int   @default(0)
+  cacheWriteTokens Int   @default(0)
+  costUsd          Float @default(0)
   createdAt    DateTime @default(now())
 
   @@index([spaceId, userId, createdAt])

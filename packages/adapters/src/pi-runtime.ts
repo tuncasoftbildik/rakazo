@@ -26,6 +26,7 @@ import type {
   ConnectorTool,
 } from "@rakazo/adapter-kit";
 import { getLogger } from "@rakazo/logging";
+import { usageEventFrom } from "./usage-event.js";
 import { isToolPauseResult } from "./approval-effect.js";
 import { builtinAgentTools, DELEGATION_TOOL_NAMES } from "./builtin-tools.js";
 import { DEFAULT_OPENROUTER_MODEL_ID } from "./deployment-model.js";
@@ -348,13 +349,7 @@ export class PiAgentRuntime implements AgentRuntime {
               queue.push({ type: "text", text });
             }
             if ("usage" in event.message && event.message.usage) {
-              queue.push({
-                type: "usage",
-                inputTokens: event.message.usage.input ?? 0,
-                outputTokens: event.message.usage.output ?? 0,
-                provider: model.provider,
-                model: model.id,
-              });
+              queue.push(usageEventFrom(event.message.usage, model.provider, model.id));
             }
           }
         });
@@ -1050,13 +1045,9 @@ async function executeSubagent(host: ToolHost, executionId: string, args: Record
       const text = assistantText(event.message);
       if (text && !streamed) streamed = text;
       if ("usage" in event.message && event.message.usage) {
-        host.queue.push({
-          type: "usage",
-          inputTokens: event.message.usage.input ?? 0,
-          outputTokens: event.message.usage.output ?? 0,
-          provider: subagentModel.provider,
-          model: subagentModel.id,
-        });
+        host.queue.push(
+          usageEventFrom(event.message.usage, subagentModel.provider, subagentModel.id),
+        );
       }
     }
   });
