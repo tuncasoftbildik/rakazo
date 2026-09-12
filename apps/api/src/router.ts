@@ -4450,6 +4450,9 @@ export function createRouter(deps: RouterDeps) {
           model: row.model,
           inputTokens: row.inputTokens,
           outputTokens: row.outputTokens,
+          cacheReadTokens: row.cacheReadTokens,
+          cacheWriteTokens: row.cacheWriteTokens,
+          costUsd: row.costUsd,
           createdAt: row.createdAt.toISOString(),
         }));
       }),
