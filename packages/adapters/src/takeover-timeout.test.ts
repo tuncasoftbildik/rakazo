@@ -14,7 +14,7 @@ import {
 
 const PARKED_RUN = {
   id: "run-1",
-  workspaceId: "ws-1",
+  spaceId: "ws-1",
   botId: "bot-1",
   threadId: "thread-1",
   status: "waiting_takeover",
@@ -105,7 +105,7 @@ describe("timeoutRunTakeover", () => {
 
     expect(h.append).toHaveBeenCalledWith(
       expect.objectContaining({
-        workspaceId: "ws-1",
+        spaceId: "ws-1",
         threadId: "thread-1",
         botId: "bot-1",
         runId: "run-1",

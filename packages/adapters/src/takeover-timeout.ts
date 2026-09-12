@@ -53,7 +53,7 @@ export async function timeoutRunTakeover(
   if (resumed.count !== 1) return false;
 
   await deps.events.append({
-    workspaceId: run.workspaceId,
+    spaceId: run.spaceId,
     threadId: run.threadId,
     botId: run.botId,
     runId,
